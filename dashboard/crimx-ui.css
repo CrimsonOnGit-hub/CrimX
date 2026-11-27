@@ -1,0 +1,812 @@
+/* ==========================================================================
+   CRIMX UI — REMASTERED DASHBOARD & AUTH DESIGN SYSTEM
+   ========================================================================== */
+
+:root {
+    --cx-surface: rgba(16, 10, 14, 0.78);
+    --cx-surface-elevated: rgba(24, 14, 20, 0.88);
+    --cx-surface-inset: rgba(8, 5, 8, 0.58);
+    --cx-border: rgba(255, 255, 255, 0.08);
+    --cx-border-hover: rgba(255, 255, 255, 0.16);
+    --cx-shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.65);
+    --cx-shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+    --cx-radius-xl: 22px;
+    --cx-radius-lg: 16px;
+    --cx-radius-md: 12px;
+    --cx-radius-sm: 8px;
+}
+
+/* Force dark color-scheme for native controls & autofill */
+html, body {
+    color-scheme: dark;
+}
+
+/* Main viewport container */
+.dash-main {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    max-width: 1360px !important;
+    margin: 0 auto !important;
+    padding: 28px 28px 64px !important;
+    box-sizing: border-box !important;
+}
+
+/* ─── AUTH / LOGIN CARD ─── */
+#login-container {
+    width: 100% !important;
+    max-width: 440px !important;
+    margin: clamp(32px, 8vh, 84px) auto !important;
+    padding: 36px 32px 32px !important;
+    background: var(--cx-surface) !important;
+    backdrop-filter: blur(24px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(140%) !important;
+    border: 1px solid var(--cx-border) !important;
+    border-radius: var(--cx-radius-xl) !important;
+    box-shadow: var(--cx-shadow-lg), 0 0 60px var(--crimson-glow) !important;
+    position: relative;
+    overflow: hidden;
+    animation: cxFadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#login-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--crimson), var(--ember), transparent);
+    opacity: 0.85;
+}
+
+.cx-auth-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.cx-auth-emblem {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--crimson), var(--ember));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 1.15rem;
+    color: #fff;
+    box-shadow: 0 6px 20px var(--crimson-glow);
+    letter-spacing: -0.5px;
+}
+
+.cx-auth-brand-name {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.3px;
+    color: #fff;
+}
+
+#login-container h2 {
+    font-family: var(--font-heading) !important;
+    font-size: 1.55rem !important;
+    font-weight: 800 !important;
+    color: #fff !important;
+    text-align: center;
+    margin: 0 0 22px 0 !important;
+    letter-spacing: -0.4px;
+}
+
+#login-container label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+#login-container input[type="email"],
+#login-container input[type="password"],
+#login-container input[type="text"] {
+    width: 100% !important;
+    padding: 12px 14px !important;
+    margin-bottom: 14px !important;
+    background: var(--cx-surface-inset) !important;
+    border: 1px solid var(--cx-border) !important;
+    border-radius: var(--cx-radius-md) !important;
+    color: #f8fafc !important;
+    font-family: var(--font-body) !important;
+    font-size: 0.92rem !important;
+    outline: none !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+    box-sizing: border-box !important;
+}
+
+#login-container input:focus {
+    border-color: var(--crimson-light) !important;
+    box-shadow: 0 0 0 3px var(--crimson-glow) !important;
+    background: rgba(12, 7, 10, 0.85) !important;
+}
+
+/* Fix browser autofill bright white/blue background */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #11090d inset !important;
+    -webkit-text-fill-color: #f8fafc !important;
+    caret-color: #f8fafc !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+#login-container .btn-primary {
+    width: 100% !important;
+    padding: 12px 20px !important;
+    margin-top: 6px !important;
+    border-radius: var(--cx-radius-md) !important;
+    font-family: var(--font-heading) !important;
+    font-size: 0.96rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.2px;
+    background: linear-gradient(135deg, var(--crimson), var(--ember)) !important;
+    border: none !important;
+    color: #fff !important;
+    cursor: pointer;
+    box-shadow: 0 8px 24px var(--crimson-glow) !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease !important;
+}
+
+#login-container .btn-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+    box-shadow: 0 12px 28px var(--crimson-glow) !important;
+}
+
+#login-container .divider {
+    border: none;
+    height: 1px;
+    background: var(--cx-border);
+    margin: 20px 0;
+}
+
+#login-container .btn-google-sign-in {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    padding: 11px 16px !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid var(--cx-border) !important;
+    border-radius: var(--cx-radius-md) !important;
+    color: #f1f5f9 !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease !important;
+}
+
+#login-container .btn-google-sign-in:hover {
+    background: rgba(255, 255, 255, 0.09) !important;
+    border-color: var(--cx-border-hover) !important;
+    transform: translateY(-1px);
+}
+
+#login-container .btn-google-sign-in img {
+    width: 18px;
+    height: 18px;
+}
+
+/* ─── DASHBOARD ROOT CONTAINER ─── */
+#dashboard-container {
+    width: 100% !important;
+    max-width: 1320px !important;
+    margin: 0 auto !important;
+    animation: cxFadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── TOP GLASS NAVIGATION BAR ─── */
+.dash-header-bar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    flex-wrap: wrap !important;
+    padding: 12px 18px !important;
+    margin-bottom: 20px !important;
+    background: var(--cx-surface) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid var(--cx-border) !important;
+    border-radius: var(--cx-radius-lg) !important;
+    box-shadow: var(--cx-shadow-card) !important;
+}
+
+.dash-header-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+}
+
+.dash-nav-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--cx-border);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+    transition: all 0.18s ease;
+}
+
+.dash-nav-back:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--cx-border-hover);
+    color: #fff;
+    transform: translateX(-2px);
+}
+
+.dash-brand-title {
+    font-family: var(--font-heading) !important;
+    font-size: 1.05rem !important;
+    font-weight: 800 !important;
+    color: #fff !important;
+    letter-spacing: -0.2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dash-brand-title::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--crimson), var(--ember));
+    box-shadow: 0 0 10px var(--crimson);
+}
+
+.dash-header-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+}
+
+.dash-nav-link,
+.dash-settings-btn,
+.dash-logout-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 8px 14px !important;
+    border-radius: 10px !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    transition: all 0.18s ease !important;
+    border: 1px solid var(--cx-border) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: var(--text) !important;
+}
+
+.dash-nav-link:hover,
+.dash-settings-btn:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: var(--cx-border-hover) !important;
+    color: #fff !important;
+    transform: translateY(-1px);
+}
+
+.dash-settings-btn {
+    background: linear-gradient(135deg, var(--crimson), var(--ember)) !important;
+    border-color: transparent !important;
+    color: #fff !important;
+    box-shadow: 0 4px 16px var(--crimson-glow) !important;
+}
+
+.dash-settings-btn:hover {
+    filter: brightness(1.1);
+}
+
+.dash-logout-btn {
+    color: #fca5a5 !important;
+    border-color: rgba(239, 68, 68, 0.25) !important;
+    background: rgba(239, 68, 68, 0.08) !important;
+}
+
+.dash-logout-btn:hover {
+    background: rgba(239, 68, 68, 0.2) !important;
+    border-color: rgba(239, 68, 68, 0.45) !important;
+    color: #fff !important;
+}
+
+.dash-nav-link.admin-link {
+    background: rgba(245, 158, 11, 0.14) !important;
+    border-color: rgba(245, 158, 11, 0.35) !important;
+    color: #fde047 !important;
+}
+
+/* ─── HERO PLAYER SHOWCASE CARD ─── */
+.dash-hero-profile-card {
+    background: var(--cx-surface) !important;
+    backdrop-filter: blur(22px) !important;
+    -webkit-backdrop-filter: blur(22px) !important;
+    border: 1px solid var(--cx-border) !important;
+    border-radius: var(--cx-radius-xl) !important;
+    box-shadow: var(--cx-shadow-card) !important;
+    overflow: visible !important;
+    margin-bottom: 22px !important;
+    position: relative;
+}
+
+.dash-profile-banner {
+    height: 156px !important;
+    border-radius: var(--cx-radius-xl) var(--cx-radius-xl) 0 0 !important;
+    background: linear-gradient(135deg, #2b0d18 0%, var(--crimson) 55%, #15090f 100%);
+    background-size: cover !important;
+    background-position: center !important;
+    position: relative !important;
+    border-bottom: 1px solid var(--cx-border) !important;
+}
+
+.dash-hero-banner-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--cx-radius-xl) var(--cx-radius-xl) 0 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(10, 6, 8, 0.82) 100%) !important;
+    pointer-events: none;
+}
+
+.dash-hero-edit-btn {
+    position: absolute !important;
+    top: 14px !important;
+    right: 16px !important;
+    padding: 7px 15px !important;
+    border-radius: 999px !important;
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    background: rgba(12, 8, 12, 0.72) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #fff !important;
+    backdrop-filter: blur(10px) !important;
+    cursor: pointer;
+    transition: all 0.2s ease !important;
+    z-index: 3;
+}
+
+.dash-hero-edit-btn:hover {
+    background: var(--crimson) !important;
+    border-color: var(--crimson-light) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px var(--crimson-glow) !important;
+}
+
+.dash-hero-profile-body {
+    padding: 0 26px 22px !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 22px !important;
+    flex-wrap: wrap !important;
+}
+
+.dash-hero-avatar-col {
+    margin-top: -48px !important;
+    flex-shrink: 0;
+    z-index: 3;
+}
+
+.dash-hero-avatar-wrap {
+    position: relative;
+    width: 96px !important;
+    height: 96px !important;
+    border-radius: 50% !important;
+    border: 4px solid #120b0f !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7), 0 0 24px var(--crimson-glow) !important;
+    background: #160c10;
+}
+
+.dash-hero-avatar-wrap img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.dash-hero-info-col {
+    flex: 1 1 300px !important;
+    min-width: 240px;
+    padding-top: 10px !important;
+}
+
+.dash-profile-name-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+
+.dash-profile-name-row h2 {
+    font-family: var(--font-heading) !important;
+    font-size: 1.55rem !important;
+    font-weight: 800 !important;
+    color: #fff !important;
+    margin: 0 !important;
+    letter-spacing: -0.3px;
+}
+
+.cim-profile-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    background: var(--crimson-glow);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--crimson-light);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.dash-profile-handle-text {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.dash-hero-stats-col {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 10px 18px !important;
+    margin-top: 10px;
+    background: var(--cx-surface-inset) !important;
+    border: 1px solid var(--cx-border) !important;
+    border-radius: var(--cx-radius-md) !important;
+    flex-wrap: wrap;
+}
+
+.dash-hero-metric-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 58px;
+}
+
+.dash-hero-metric-item .stat-num {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+}
+
+.dash-hero-metric-item .stat-label {
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+/* ─── 2-COLUMN WORKSPACE GRID ─── */
+.dash-workspace-grid {
+    display: grid !important;
+    grid-template-columns: 360px minmax(0, 1fr) !important;
+    gap: 22px !important;
+    align-items: stretch !important;
+    width: 100% !important;
+}
+
+@media (max-width: 980px) {
+    .dash-workspace-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+.dash-col-social {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+    height: 640px !important;
+    min-height: 0 !important;
+}
+
+@media (max-width: 980px) {
+    .dash-col-social {
+        height: auto !important;
+    }
+}
+
+.dash-col-main {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+}
+
+/* Shared Workspace Card Look */
+.dash-friends-hub-card,
+.dash-doorauth-card,
+.dash-cim-card {
+    background: var(--cx-surface) !important;
+    backdrop-filter: blur(22px) !important;
+    -webkit-backdrop-filter: blur(22px) !important;
+    border: 1px solid var(--cx-border) !important;
+    border-radius: var(--cx-radius-xl) !important;
+    box-shadow: var(--cx-shadow-card) !important;
+    padding: 20px !important;
+    max-width: none !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    transition: border-color 0.2s ease;
+}
+
+.dash-friends-hub-card:hover,
+.dash-doorauth-card:hover,
+.dash-cim-card:hover {
+    border-color: var(--cx-border-hover) !important;
+}
+
+.dash-friends-hub-card {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.dash-doorauth-card {
+    flex: 0 0 296px !important;
+    height: 296px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+.doorauth-body {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+}
+
+.dash-card-header,
+.doorauth-header,
+.cim-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding-bottom: 12px !important;
+    margin-bottom: 12px !important;
+    border-bottom: 1px solid var(--cx-border) !important;
+}
+
+.dash-card-title-wrap,
+.cim-title-wrap {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.card-icon-badge,
+.doorauth-icon-badge,
+.cim-icon-pill {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--crimson-glow);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+.dash-card-title,
+.doorauth-title,
+.cim-title {
+    font-family: var(--font-heading) !important;
+    font-size: 1.02rem !important;
+    font-weight: 800 !important;
+    color: #fff !important;
+    margin: 0 !important;
+    line-height: 1.15 !important;
+}
+
+.dash-card-subtitle,
+.cim-subtitle {
+    font-size: 0.73rem !important;
+    color: var(--text-secondary) !important;
+    display: block;
+}
+
+.cim-count-tag,
+.doorauth-count-tag {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--cx-border);
+    color: var(--text);
+}
+
+/* ─── CIM INSTANT MESSAGER ─── */
+.dash-cim-card {
+    height: 640px !important;
+    max-height: 640px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+.cim-chat-area {
+    flex: 1 1 0% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    background: var(--cx-surface-inset) !important;
+    border: 1px solid var(--cx-border) !important;
+    border-radius: var(--cx-radius-lg) !important;
+    overflow: hidden !important;
+}
+
+.cim-messages-box {
+    flex: 1 1 0% !important;
+    overflow-y: auto !important;
+    min-height: 0 !important;
+    padding: 18px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+}
+
+.cim-input-form {
+    padding: 12px 14px !important;
+    border-top: 1px solid var(--cx-border) !important;
+    background: rgba(10, 6, 9, 0.65) !important;
+}
+
+.cim-input-field,
+.doorauth-connect-input,
+.friends-search-input {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid var(--cx-border) !important;
+    border-radius: 10px !important;
+    color: #fff !important;
+    padding: 9px 12px !important;
+    font-size: 0.86rem !important;
+    outline: none !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.cim-input-field:focus,
+.doorauth-connect-input:focus,
+.friends-search-input:focus {
+    border-color: var(--crimson-light) !important;
+    box-shadow: 0 0 0 3px var(--crimson-glow) !important;
+}
+
+.cim-send-btn,
+.btn-action-pill {
+    background: linear-gradient(135deg, var(--crimson), var(--ember)) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    transition: transform 0.16s ease, filter 0.16s ease !important;
+}
+
+.cim-send-btn:hover,
+.btn-action-pill:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+/* Contact List Items */
+.cim-contact-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 12px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.16s ease;
+}
+
+.cim-contact-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--cx-border);
+}
+
+.cim-contact-btn.active {
+    background: var(--crimson-glow);
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Custom Scrollbars */
+.dash-friends-list-container::-webkit-scrollbar,
+.doorauth-apps-list::-webkit-scrollbar,
+.cim-messages-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+.dash-friends-list-container::-webkit-scrollbar-thumb,
+.doorauth-apps-list::-webkit-scrollbar-thumb,
+.cim-messages-box::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+}
+
+.dash-friends-list-container::-webkit-scrollbar-thumb:hover,
+.doorauth-apps-list::-webkit-scrollbar-thumb:hover,
+.cim-messages-box::-webkit-scrollbar-thumb:hover {
+    background: var(--crimson-light);
+}
+
+/* ─── FRUTIGER METRO OVERRIDE SUPPORT ─── */
+[data-theme="frutiger-metro"] #login-container,
+[data-theme="frutiger-metro"] .dash-header-bar,
+[data-theme="frutiger-metro"] .dash-hero-profile-card,
+[data-theme="frutiger-metro"] .dash-friends-hub-card,
+[data-theme="frutiger-metro"] .dash-doorauth-card,
+[data-theme="frutiger-metro"] .dash-cim-card,
+[data-theme="frutiger-metro"] .cim-chat-area {
+    border-radius: 0 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+@keyframes cxFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 640px) {
+    .dash-main {
+        padding: 14px 12px 48px !important;
+    }
+    .dash-hero-profile-body {
+        padding: 0 16px 18px !important;
+    }
+    .dash-cim-card {
+        height: 540px !important;
+        max-height: 540px !important;
+    }
+}
