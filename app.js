@@ -27,6 +27,7 @@ let isLogin = true;
 
 const currentPage = window.location.pathname.split('/').pop() || 'index.html';
 const isIndex = currentPage === 'index.html' || currentPage === '';
+const isSupportPage = window.location.pathname.toLowerCase().includes('/support');
 
 window.routeTo = function(page) {
     if (page === 'home' || page === 'updates' || page === 'terms' || page === 'privacy') {
@@ -284,7 +285,13 @@ onAuthStateChanged(auth, user => {
         }
         
         if (currentPage === 'chatter.html') { document.getElementById('chatter-locked').style.display = 'none'; document.getElementById('chatter-system').style.display = 'flex'; window.initChatter(); }
-        if (currentPage === 'support.html') { document.getElementById('support-locked').style.display = 'none'; document.getElementById('support-system').style.display = 'block'; window.fetchTickets(); }
+        if (isSupportPage) {
+            const lockedEl = document.getElementById('support-locked');
+            const pageEl = document.getElementById('page-support');
+            if (lockedEl) lockedEl.style.display = 'none';
+            if (pageEl) pageEl.style.display = 'block';
+            window.fetchTickets();
+        }
         if (isIndex) {
             if (isGlobalAdmin && document.getElementById('admin-home-editor')) document.getElementById('admin-home-editor').style.display = 'block';
             if (isGlobalAdmin && document.getElementById('admin-panel')) document.getElementById('admin-panel').style.display = 'block';
@@ -298,7 +305,12 @@ onAuthStateChanged(auth, user => {
         
         if (currentPage === 'dashboard.html') { document.getElementById('login-container').style.display = 'block'; document.getElementById('dashboard-container').style.display = 'none'; }
         if (currentPage === 'chatter.html') { document.getElementById('chatter-locked').style.display = 'block'; document.getElementById('chatter-system').style.display = 'none'; }
-        if (currentPage === 'support.html') { document.getElementById('support-locked').style.display = 'block'; document.getElementById('support-system').style.display = 'none'; }
+        if (isSupportPage) {
+            const lockedEl = document.getElementById('support-locked');
+            const pageEl = document.getElementById('page-support');
+            if (lockedEl) lockedEl.style.display = 'block';
+            if (pageEl) pageEl.style.display = 'none';
+        }
         if (isIndex) { window.updateQuickAuthUI(); }
         if (userDocUnsub) { userDocUnsub(); userDocUnsub = null; }
         handleAccountPresence(null);
@@ -694,37 +706,112 @@ let activeTicketId = null; let ticketChatUnsubscribe = null;
 window.fetchTickets = async function() {
     if(!currentUser) return;
     const list = document.getElementById('ticket-list'); if(!list) return;
-    let q = query(collection(db, "tickets"), orderBy("timestamp", "desc"));
-    if(!isGlobalAdmin) q = query(collection(db, "tickets"), where("userId", "==", currentUser.uid), orderBy("timestamp", "desc"));
+    const q = isGlobalAdmin
+        ? query(collection(db, "tickets"), orderBy("timestamp", "desc"))
+        : query(collection(db, "tickets"), where("userId", "==", currentUser.uid));
     try {
         const snap = await getDocs(q); list.innerHTML = "";
         if(snap.empty) { list.innerHTML = "<p>No tickets.</p>"; return; }
-        snap.forEach(d => {
-            const el = document.createElement('div'); el.className = "auth-card"; el.style.cursor = "pointer";
-            el.innerHTML = `<strong>${d.data().subject}</strong> <span style="float:right;">${d.data().status}</span>`;
-            el.onclick = () => window.openThread(d.id, d.data()); list.appendChild(el);
+        const docs = snap.docs.slice().sort((a, b) => {
+            const ta = a.data().timestamp?.toMillis?.() || 0;
+            const tb = b.data().timestamp?.toMillis?.() || 0;
+            return tb - ta;
         });
-    } catch(err) { list.innerHTML = `<p>Error loading.</p>`; }
+        docs.forEach(d => {
+            const data = d.data();
+            const el = document.createElement('div');
+            el.className = "auth-card";
+            el.style.cursor = "pointer";
+            el.style.marginBottom = "10px";
+            el.style.padding = "14px 16px";
+            const statusColor = data.status === "Closed" ? "#94a3b8" : "#4ade80";
+            el.innerHTML = `<strong>${escapeHtml(data.subject || 'Untitled')}</strong> <span style="float:right; color:${statusColor}; font-weight:700;">${escapeHtml(data.status || 'Open')}</span>`;
+            el.onclick = () => window.openThread(d.id, data);
+            list.appendChild(el);
+        });
+    } catch(err) {
+        console.error("Failed to fetch tickets:", err);
+        list.innerHTML = `<p>Error loading tickets.</p>`;
+    }
 };
 window.submitTicket = async function(e) {
-    e.preventDefault(); await addDoc(collection(db, "tickets"), { userId: currentUser.uid, userEmail: currentUser.email, subject: document.getElementById('ticket-subject').value, message: document.getElementById('ticket-msg').value, status: "Open", timestamp: serverTimestamp() });
-    window.showCustomAlert("Ticket submitted."); window.fetchTickets(); document.getElementById('ticket-form').reset();
+    e.preventDefault();
+    if (!currentUser) return window.showCustomAlert("Please sign in first.");
+    try {
+        await addDoc(collection(db, "tickets"), {
+            userId: currentUser.uid,
+            userEmail: currentUser.email,
+            subject: document.getElementById('ticket-subject').value.trim(),
+            message: document.getElementById('ticket-msg').value.trim(),
+            status: "Open",
+            timestamp: serverTimestamp()
+        });
+        window.showCustomAlert("Ticket submitted.");
+        document.getElementById('ticket-form').reset();
+        window.fetchTickets();
+    } catch (err) {
+        console.error("Failed to submit ticket:", err);
+        window.showCustomAlert("Could not submit ticket: " + (err.message || "Unknown error"));
+    }
 };
 window.openThread = function(id, data) {
-    activeTicketId = id; document.getElementById('list-view').style.display = 'none'; document.getElementById('thread-view').style.display = 'block';
-    document.getElementById('active-subject').innerText = data.subject;
+    activeTicketId = id;
+    document.getElementById('list-view').style.display = 'none';
+    document.getElementById('thread-view').style.display = 'block';
+    document.getElementById('active-subject').innerText = data.subject || 'Ticket';
     document.getElementById('ticket-chat-form').style.display = data.status === "Closed" ? 'none' : 'flex';
     document.getElementById('admin-close-area').style.display = (isGlobalAdmin && data.status !== "Closed") ? 'block' : 'none';
+    const resBox = document.getElementById('resolution-box');
+    const resText = document.getElementById('resolution-text');
+    if (resBox && resText) {
+        if (data.status === "Closed") {
+            resBox.style.display = 'block';
+            resText.innerText = data.closeReason || "Resolved";
+        } else {
+            resBox.style.display = 'none';
+            resText.innerText = "";
+        }
+    }
     if(ticketChatUnsubscribe) ticketChatUnsubscribe();
     ticketChatUnsubscribe = onSnapshot(query(collection(db, "tickets", id, "messages"), orderBy("timestamp", "asc")), snap => {
-        const box = document.getElementById('ticket-chat-box'); box.innerHTML = "";
-        snap.forEach(m => { box.innerHTML += `<div style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.1);"><strong>${m.data().senderName}</strong>: ${m.data().text}</div>`; });
+        const box = document.getElementById('ticket-chat-box');
+        box.innerHTML = "";
+        if (data.message) {
+            box.innerHTML += `<div style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.16); background:rgba(255,255,255,0.03); border-radius:8px; margin-bottom:8px;"><strong>${escapeHtml(data.userEmail || 'Requester')}</strong>: ${escapeHtml(data.message)}</div>`;
+        }
+        snap.forEach(m => {
+            const msg = m.data();
+            box.innerHTML += `<div style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.1);"><strong>${escapeHtml(msg.senderName || msg.sender || 'User')}</strong>: ${escapeHtml(msg.text || '')}</div>`;
+        });
         box.scrollTop = box.scrollHeight;
     });
 };
-window.closeThreadView = () => { document.getElementById('list-view').style.display = 'block'; document.getElementById('thread-view').style.display = 'none'; };
-window.closeActiveTicket = () => { window.showCustomPrompt("Close", "Reason:", "Reason...", async (r) => { await updateDoc(doc(db, "tickets", activeTicketId), { status: "Closed", closeReason: r }); window.closeThreadView(); }); };
-window.submitTicketChat = async function(e) { e.preventDefault(); const inp = document.getElementById('ticket-chat-input'); await addDoc(collection(db, "tickets", activeTicketId, "messages"), { text: inp.value, sender: currentUser.email, senderName: currentUser.displayName, timestamp: serverTimestamp() }); inp.value = ""; };
+window.closeThreadView = () => {
+    if (ticketChatUnsubscribe) { ticketChatUnsubscribe(); ticketChatUnsubscribe = null; }
+    document.getElementById('list-view').style.display = 'block';
+    document.getElementById('thread-view').style.display = 'none';
+};
+window.closeActiveTicket = () => {
+    window.showCustomPrompt("Close", "Reason:", "Reason...", async (r) => {
+        await updateDoc(doc(db, "tickets", activeTicketId), { status: "Closed", closeReason: r });
+        window.closeThreadView();
+        window.fetchTickets();
+    });
+};
+window.submitTicketChat = async function(e) {
+    e.preventDefault();
+    if (!currentUser || !activeTicketId) return;
+    const inp = document.getElementById('ticket-chat-input');
+    const text = inp.value.trim();
+    if (!text) return;
+    await addDoc(collection(db, "tickets", activeTicketId, "messages"), {
+        text,
+        sender: currentUser.email,
+        senderName: currentUser.displayName || currentUser.email || "User",
+        timestamp: serverTimestamp()
+    });
+    inp.value = "";
+};
 
 document.querySelectorAll('.drop-zone').forEach(zone => {
     const input = zone.querySelector('input[type="file"]'); if(!input) return;

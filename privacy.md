@@ -1,6 +1,6 @@
 # CRIMSONFLAME PRIVACY POLICY 
-**Last updated September 6, 2026** This Privacy Notice for CrimsonFlame LLC (doing business as CrimsonFlame) ("we," "us," or "our"), describes how and why we might access, collect, store, use, and/or share ("process") your personal information when you use our services ("Services"), including when you: 
-* Download and use our mobile application (Crimson Protocol), our web applications, or the CrimX Identity & Developer Platform
+**Last updated December 6, 2026** This Privacy Notice for CrimsonFlame LLC (doing business as CrimsonFlame) ("we," "us," or "our"), describes how and why we might access, collect, store, use, and/or share ("process") your personal information when you use our services ("Services"), including when you: 
+* Download and use our mobile applications (Campus and Crimson Protocol), our web applications, or the CrimX Identity & Developer Platform
 * Access our online websites (including crimsonflame.net), dashboard, APIs, and gaming ecosystems
 * Engage with us in other related ways, including developer app integrations, communications, or events 
 
